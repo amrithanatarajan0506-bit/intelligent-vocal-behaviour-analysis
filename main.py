@@ -1,29 +1,27 @@
-import librosa
-import numpy as np
-import matplotlib.pyplot as plt
+import librosa.display
+from audio_processing.mfcc_analysis import analyze_mfcc
+from audio_processing.zcr_analysis import analyze_zcr
+from audio_processing.audio_loader import load_audio
+from audio_processing.rms_analysis import analyze_rms
+from audio_processing.waveform_visualization import visualize_waveform
+from audio_processing.pause_analysis import analyze_pauses
 
-audio, sr = librosa.load("voice.wav", sr=None)
 
-rms = librosa.feature.rms(
-    y=audio,
-    frame_length=2048,
-    hop_length=512
-)
+if __name__ == "__main__":
+    print("\n--- Audio Loading ---")
+    load_audio("voice.wav")
 
-rms_values = rms[0]
+    print("\n--- Waveform Analysis ---")
+    visualize_waveform("voice.wav")
 
-times = librosa.frames_to_time(
-    np.arange(len(rms_values)),
-    sr=sr,
-    hop_length=512
-)
+    print("\n--- RMS Energy Analysis ---")
+    analyze_rms("voice.wav")
 
-plt.figure(figsize=(10, 4))
-plt.plot(times, rms_values)
+    print("\n--- Pause Analysis ---")
+    analyze_pauses("voice.wav")
 
-plt.title("RMS Energy Over Time")
-plt.xlabel("Time (seconds)")
-plt.ylabel("RMS Energy")
+    print("\n--- Zero Crossing Rate Analysis ---")
+    analyze_zcr("voice.wav")
 
-plt.grid()
-plt.show()
+    print("\n--- MFCC Analysis ---")
+    analyze_mfcc("voice.wav")
